@@ -1,0 +1,1260 @@
+/* ==========================================================================
+   5-Star Hotel Luxury Theme Stylesheet
+   Project: Professor Ta-Yuan Chen Portfolio
+   Author: Antigravity AI
+   ========================================================================== */
+
+/* --- CSS Variables & Root Configuration --- */
+:root {
+    --primary-bg: #0d1013;
+    --secondary-bg: #14191f;
+    --card-bg: #1b222a;
+    --accent-gold: #d4af37;
+    --accent-gold-hover: #f3e5ab;
+    --accent-gold-dark: #aa7c11;
+    --text-primary: #ffffff;
+    --text-secondary: #9ca3af;
+    --text-muted: #6b7280;
+    --border-color: rgba(212, 175, 55, 0.2);
+    --border-color-thick: rgba(212, 175, 55, 0.4);
+    --shadow-gold: rgba(212, 175, 55, 0.15);
+    
+    --font-serif: 'Playfair Display', Georgia, serif;
+    --font-sans: 'Inter', 'Noto Sans TC', sans-serif;
+    --font-logo: 'Cinzel', serif;
+    
+    --header-height: 80px;
+    --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* --- Reset & Base Setup --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    background-color: var(--primary-bg);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+    transition: var(--transition-smooth);
+}
+
+ul, ol {
+    list-style: none;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+/* --- Common Components --- */
+.section-title-wrapper {
+    text-align: center;
+    margin-bottom: 4rem;
+}
+
+.section-subtitle {
+    font-family: var(--font-logo);
+    color: var(--accent-gold);
+    letter-spacing: 4px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+.section-title {
+    font-family: var(--font-serif);
+    font-size: 2.5rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    letter-spacing: 1px;
+}
+
+.section-divider {
+    width: 80px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+    margin: 1.5rem auto 0;
+}
+
+.divider-gold {
+    width: 120px;
+    height: 1px;
+    background-color: var(--accent-gold);
+    margin: 1.5rem auto;
+}
+
+.svg-gold {
+    color: var(--accent-gold);
+    width: 24px;
+    height: 24px;
+}
+
+.gold-text {
+    color: var(--accent-gold) !important;
+}
+
+/* --- Header & Navigation (The Reception Desk) --- */
+.reception-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: var(--header-height);
+    background-color: rgba(13, 16, 19, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-color);
+    z-index: 1000;
+    transition: var(--transition-smooth);
+}
+
+.reception-header.scrolled {
+    height: 70px;
+    background-color: rgba(13, 16, 19, 0.95);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 100%;
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+.hotel-logo {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+
+.logo-top {
+    font-family: var(--font-logo);
+    font-size: 1.15rem;
+    font-weight: 800;
+    letter-spacing: 3px;
+    color: var(--accent-gold);
+    line-height: 1.2;
+}
+
+.logo-bottom {
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    color: var(--text-secondary);
+}
+
+.nav-menu ul {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.nav-link {
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 1px;
+    color: var(--text-secondary);
+    position: relative;
+    padding: 0.5rem 0;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background-color: var(--accent-gold);
+    transition: var(--transition-smooth);
+}
+
+.nav-link:hover {
+    color: var(--accent-gold);
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+
+.highlight-btn {
+    border: 1px solid var(--accent-gold);
+    padding: 0.6rem 1.2rem !important;
+    border-radius: 2px;
+    color: var(--accent-gold);
+    background-color: transparent;
+    transition: var(--transition-smooth);
+}
+
+.highlight-btn:hover {
+    background-color: var(--accent-gold);
+    color: var(--primary-bg) !important;
+    box-shadow: 0 0 15px var(--shadow-gold);
+}
+
+.highlight-btn::after {
+    display: none;
+}
+
+.mobile-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 25px;
+    height: 18px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+}
+
+.mobile-toggle span {
+    width: 100%;
+    height: 2px;
+    background-color: var(--accent-gold);
+    transition: var(--transition-smooth);
+}
+
+/* --- Hero Section (The Grand Lobby) --- */
+.hero-section {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding-top: var(--header-height);
+    background-image: url('assets/images/luxury_hotel_lobby.png');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, rgba(13, 16, 19, 0.4) 0%, rgba(13, 16, 19, 0.95) 85%);
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+    padding: 2rem;
+    animation: fadeInUp 1.5s ease-out;
+}
+
+.star-rating {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.star-rating span {
+    color: var(--accent-gold);
+    font-size: 1.4rem;
+    text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+    animation: pulseStar 2s infinite ease-in-out;
+}
+
+.star-rating span:nth-child(2) { animation-delay: 0.2s; }
+.star-rating span:nth-child(3) { animation-delay: 0.4s; }
+.star-rating span:nth-child(4) { animation-delay: 0.6s; }
+.star-rating span:nth-child(5) { animation-delay: 0.8s; }
+
+.hero-subtitle {
+    font-family: var(--font-logo);
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--accent-gold);
+    letter-spacing: 6px;
+    margin-bottom: 1rem;
+}
+
+.hero-title {
+    font-family: var(--font-serif);
+    font-size: 4rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    letter-spacing: 2px;
+}
+
+.title-jp {
+    font-size: 2.2rem;
+    font-weight: 400;
+    color: var(--text-secondary);
+    margin-left: 0.5rem;
+}
+
+.hero-tagline {
+    font-size: 1.25rem;
+    font-weight: 300;
+    color: var(--text-secondary);
+    letter-spacing: 2px;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.hero-badge {
+    display: inline-block;
+    border: 1px solid var(--border-color);
+    padding: 0.5rem 1.5rem;
+    background-color: rgba(20, 25, 31, 0.6);
+    backdrop-filter: blur(8px);
+    margin-bottom: 3rem;
+}
+
+.hero-badge span {
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    color: var(--accent-gold);
+}
+
+.explore-btn {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    transition: var(--transition-smooth);
+}
+
+.explore-btn:hover {
+    color: var(--accent-gold);
+    transform: translateY(5px);
+}
+
+.arrow-down {
+    font-size: 1.5rem;
+    margin-top: 0.5rem;
+    animation: bounceDown 2s infinite;
+}
+
+/* --- About Section (The Executive Suite) --- */
+.about-section {
+    padding: 8rem 0;
+    background-color: var(--secondary-bg);
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 4rem;
+    align-items: center;
+}
+
+.about-image-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.gold-frame {
+    position: relative;
+    padding: 12px;
+    border: 1px solid var(--accent-gold);
+    background-color: var(--primary-bg);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+}
+
+.gold-frame::before {
+    content: '';
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    right: 5px;
+    bottom: 5px;
+    border: 1px dashed var(--border-color-thick);
+    pointer-events: none;
+}
+
+.profile-img {
+    width: 100%;
+    max-width: 320px;
+    filter: sepia(20%) contrast(105%);
+    transition: var(--transition-smooth);
+}
+
+.gold-frame:hover .profile-img {
+    filter: sepia(0%) contrast(100%);
+    transform: scale(1.02);
+}
+
+.professor-name {
+    font-family: var(--font-serif);
+    font-size: 2.2rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.professor-title {
+    font-size: 1.05rem;
+    color: var(--accent-gold);
+    letter-spacing: 1px;
+    margin-bottom: 2rem;
+    font-weight: 500;
+}
+
+.professor-quote {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+    border-left: 2px solid var(--accent-gold);
+    padding-left: 1.5rem;
+    margin-bottom: 2rem;
+    line-height: 1.8;
+}
+
+.professor-intro {
+    color: var(--text-secondary);
+    margin-bottom: 3rem;
+    text-align: justify;
+}
+
+.executive-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+}
+
+.exec-card {
+    background-color: var(--primary-bg);
+    border: 1px solid var(--border-color);
+    padding: 1.8rem;
+    transition: var(--transition-smooth);
+}
+
+.exec-card:hover {
+    border-color: var(--accent-gold);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4), 0 0 10px var(--shadow-gold);
+}
+
+.card-icon {
+    margin-bottom: 1rem;
+}
+
+.exec-card h4 {
+    font-family: var(--font-serif);
+    font-size: 1.15rem;
+    margin-bottom: 0.5rem;
+    color: var(--accent-gold);
+}
+
+.exec-card p {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
+/* --- Experience & Education (The Journey) --- */
+.experience-section {
+    padding: 8rem 0;
+    background-color: var(--primary-bg);
+}
+
+.timeline-container {
+    position: relative;
+    max-width: 1000px;
+    margin: 4rem auto 0;
+}
+
+.timeline-line {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: 2px;
+    height: 100%;
+    background: linear-gradient(180deg, var(--accent-gold) 0%, rgba(212, 175, 55, 0.1) 100%);
+    transform: translateX(-50%);
+}
+
+.timeline-item {
+    position: relative;
+    width: 50%;
+    padding: 2rem 3rem;
+    margin-bottom: 2rem;
+}
+
+.timeline-item.left {
+    left: 0;
+    text-align: right;
+}
+
+.timeline-item.right {
+    left: 50%;
+    text-align: left;
+}
+
+.timeline-badge {
+    position: absolute;
+    top: 2.5rem;
+    width: 16px;
+    height: 16px;
+    background-color: var(--primary-bg);
+    border: 2px solid var(--accent-gold);
+    border-radius: 50%;
+    z-index: 10;
+}
+
+.timeline-item.left .timeline-badge {
+    right: -8px;
+}
+
+.timeline-item.right .timeline-badge {
+    left: -8px;
+}
+
+.badge-dot {
+    display: block;
+    width: 6px;
+    height: 6px;
+    background-color: var(--accent-gold);
+    border-radius: 50%;
+    margin: 3px auto;
+}
+
+.timeline-content {
+    background-color: var(--secondary-bg);
+    border: 1px solid var(--border-color);
+    padding: 2.2rem;
+    transition: var(--transition-smooth);
+}
+
+.timeline-content:hover {
+    border-color: var(--accent-gold);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    transform: translateY(-3px);
+}
+
+.timeline-date {
+    font-family: var(--font-logo);
+    font-size: 0.75rem;
+    color: var(--accent-gold);
+    letter-spacing: 2px;
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+.timeline-title {
+    font-family: var(--font-serif);
+    font-size: 1.35rem;
+    margin-bottom: 1rem;
+    color: var(--text-primary);
+}
+
+.timeline-desc {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+/* --- Certifications (The Suite Amenities) --- */
+.certifications-section {
+    padding: 8rem 0;
+    background-color: var(--secondary-bg);
+}
+
+.filter-controls {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-bottom: 4rem;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    background-color: transparent;
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    padding: 0.8rem 1.8rem;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+
+.filter-btn:hover, .filter-btn.active {
+    border-color: var(--accent-gold);
+    color: var(--accent-gold);
+    background-color: rgba(212, 175, 55, 0.05);
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.1);
+}
+
+.certifications-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 2rem;
+}
+
+.cert-card {
+    background-color: var(--primary-bg);
+    border: 1px solid var(--border-color);
+    padding: 2.2rem;
+    height: 100%;
+    transition: var(--transition-smooth);
+    animation: fadeIn 0.6s ease-out;
+}
+
+.cert-card.hide {
+    display: none;
+}
+
+.cert-card:hover {
+    border-color: var(--accent-gold);
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6), 0 0 10px var(--shadow-gold);
+}
+
+.cert-card-inner {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.cert-badge-gold {
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+    text-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+}
+
+.cert-card h3 {
+    font-family: var(--font-logo);
+    font-size: 0.9rem;
+    color: var(--accent-gold);
+    letter-spacing: 1.5px;
+    margin-bottom: 0.5rem;
+}
+
+.cert-name {
+    font-family: var(--font-serif);
+    font-size: 1.15rem;
+    font-weight: 500;
+    margin-bottom: auto;
+    color: var(--text-primary);
+    line-height: 1.4;
+    padding-bottom: 1.5rem;
+}
+
+.cert-org {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    border-top: 1px dashed rgba(255, 255, 255, 0.1);
+    padding-top: 0.8rem;
+    letter-spacing: 0.5px;
+}
+
+/* --- Publications (The Academic Salon) --- */
+.publications-section {
+    padding: 8rem 0;
+    background-color: var(--primary-bg);
+}
+
+.pub-tabs-wrapper {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.tab-headers {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-bottom: 2px solid var(--border-color);
+    margin-bottom: 3rem;
+}
+
+.tab-header-btn {
+    background-color: transparent;
+    border: none;
+    padding: 1.5rem;
+    font-family: var(--font-serif);
+    font-size: 1.35rem;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    text-align: center;
+    position: relative;
+}
+
+.tab-header-btn:hover {
+    color: var(--accent-gold);
+}
+
+.tab-header-btn::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--accent-gold);
+    transition: var(--transition-smooth);
+}
+
+.tab-header-btn.active {
+    color: var(--accent-gold);
+}
+
+.tab-header-btn.active::after {
+    width: 100%;
+}
+
+.tab-no {
+    font-family: var(--font-logo);
+    font-size: 1rem;
+    margin-right: 0.5rem;
+    opacity: 0.7;
+}
+
+.tab-pane {
+    display: none;
+}
+
+.tab-pane.active {
+    display: block;
+    animation: fadeIn 0.6s ease-out;
+}
+
+.pub-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.pub-item {
+    background-color: var(--secondary-bg);
+    border: 1px solid var(--border-color);
+    padding: 2rem;
+    position: relative;
+    transition: var(--transition-smooth);
+}
+
+.pub-item:hover {
+    border-color: var(--accent-gold);
+    transform: translateX(5px);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.4);
+}
+
+.pub-item.highlight-paper {
+    background: linear-gradient(135deg, var(--secondary-bg) 0%, #1a1e24 100%);
+    border-left: 4px solid var(--accent-gold);
+}
+
+.pub-badge {
+    position: absolute;
+    top: 1.5rem;
+    right: 2rem;
+    background-color: rgba(212, 175, 55, 0.15);
+    border: 1px solid var(--accent-gold);
+    color: var(--accent-gold);
+    padding: 0.2rem 0.8rem;
+    font-size: 0.7rem;
+    font-family: var(--font-logo);
+    letter-spacing: 1px;
+}
+
+.pub-number {
+    position: absolute;
+    left: 2rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: var(--font-logo);
+    font-size: 1.5rem;
+    color: var(--border-color-thick);
+}
+
+.conferences .pub-item {
+    padding-left: 4.5rem;
+}
+
+.pub-title {
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+    font-weight: 500;
+    margin-bottom: 0.8rem;
+    line-height: 1.4;
+}
+
+.pub-authors {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.4rem;
+}
+
+.pub-meta {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+/* Scrollable Container for Conferences */
+.scrollable-pubs {
+    max-height: 600px;
+    overflow-y: auto;
+    padding-right: 1rem;
+}
+
+.scrollable-pubs::-webkit-scrollbar {
+    width: 6px;
+}
+
+.scrollable-pubs::-webkit-scrollbar-track {
+    background: var(--primary-bg);
+}
+
+.scrollable-pubs::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+}
+
+.scrollable-pubs::-webkit-scrollbar-thumb:hover {
+    background: var(--accent-gold);
+}
+
+/* --- AI Amenities Section (The Concierge Suite / AI Lab) --- */
+.ai-amenities-section {
+    padding: 8rem 0;
+    background-color: var(--secondary-bg);
+}
+
+.ai-intro-text {
+    text-align: center;
+    max-width: 600px;
+    margin: -2rem auto 4rem;
+    color: var(--text-secondary);
+    font-size: 1.05rem;
+}
+
+.ai-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2.5rem;
+}
+
+.ai-card {
+    position: relative;
+    background-color: var(--primary-bg);
+    border: 1px solid var(--border-color);
+    padding: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 320px;
+    transition: var(--transition-smooth);
+    overflow: hidden;
+}
+
+.ai-card-glow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 50% -20%, rgba(212, 175, 55, 0.15) 0%, transparent 70%);
+    opacity: 0.5;
+    transition: var(--transition-smooth);
+}
+
+.ai-card:hover .ai-card-glow {
+    opacity: 1;
+    transform: scale(1.1);
+}
+
+.ai-card:hover {
+    border-color: var(--accent-gold);
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7), 0 0 15px var(--shadow-gold);
+}
+
+.room-number {
+    font-family: var(--font-logo);
+    font-size: 0.75rem;
+    color: var(--accent-gold);
+    letter-spacing: 2px;
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+.ai-card h3 {
+    font-family: var(--font-serif);
+    font-size: 1.4rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    margin-bottom: 1.2rem;
+}
+
+.ai-card-body p {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    margin-bottom: 2rem;
+}
+
+.room-key-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+    border: 1px solid var(--border-color);
+    background-color: transparent;
+    color: var(--text-secondary);
+    padding: 0.8rem 1.5rem;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    transition: var(--transition-smooth);
+}
+
+.ai-card:hover .room-key-btn {
+    border-color: var(--accent-gold);
+    color: var(--primary-bg);
+    background-color: var(--accent-gold);
+    box-shadow: 0 0 15px var(--shadow-gold);
+}
+
+/* --- Footer & Contact (Check-out & Inquiries) --- */
+.hotel-footer {
+    background-color: var(--primary-bg);
+    border-top: 1px solid var(--border-color);
+    padding: 6rem 0 3rem;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 4rem;
+    margin-bottom: 5rem;
+}
+
+.footer-brand h3 {
+    font-family: var(--font-logo);
+    font-size: 1.8rem;
+    color: var(--accent-gold);
+    letter-spacing: 3px;
+    margin-bottom: 0.2rem;
+}
+
+.hotel-brand-sub {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    letter-spacing: 2px;
+    margin-bottom: 1.5rem;
+}
+
+.footer-divider-gold {
+    width: 60px;
+    height: 1px;
+    background-color: var(--accent-gold);
+    margin-bottom: 2rem;
+}
+
+.footer-desc {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.7;
+}
+
+/* Invoice Box Styling */
+.invoice-box {
+    border: 1px solid var(--border-color-thick);
+    background-color: var(--secondary-bg);
+    padding: 2.5rem;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+    position: relative;
+}
+
+.invoice-box::before {
+    content: '';
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    right: 5px;
+    bottom: 5px;
+    border: 1px dashed rgba(212, 175, 55, 0.1);
+    pointer-events: none;
+}
+
+.invoice-header {
+    text-align: center;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.invoice-header h4 {
+    font-family: var(--font-logo);
+    font-size: 0.9rem;
+    color: var(--accent-gold);
+    letter-spacing: 2px;
+    margin-bottom: 0.3rem;
+}
+
+.invoice-header p {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+.invoice-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+.invoice-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    font-size: 0.85rem;
+}
+
+.inv-label {
+    color: var(--text-muted);
+    font-weight: 500;
+    min-width: 100px;
+}
+
+.inv-value {
+    color: var(--text-secondary);
+    text-align: right;
+    max-width: 320px;
+}
+
+.inv-value a {
+    color: var(--text-primary);
+}
+
+.inv-value a:hover {
+    color: var(--accent-gold);
+}
+
+/* Footer Bottom */
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    padding-top: 2.5rem;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+}
+
+.copyright {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.badge-row {
+    display: flex;
+    gap: 1rem;
+}
+
+.footer-badge {
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 0.7rem;
+    padding: 0.3rem 0.8rem;
+    color: var(--text-secondary);
+    letter-spacing: 1px;
+    font-family: var(--font-logo);
+}
+
+/* --- Animations --- */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes bounceDown {
+    0%, 20%, 50%, 80%, 100% {
+        transform: translateY(0);
+    }
+    40% {
+        transform: translateY(-8px);
+    }
+    60% {
+        transform: translateY(-4px);
+    }
+}
+
+@keyframes pulseStar {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.6;
+        transform: scale(0.9);
+    }
+}
+
+/* Scroll reveal helper class */
+.scroll-reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease-out;
+}
+
+.scroll-reveal.revealed {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 1024px) {
+    .about-grid {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+    }
+    
+    .about-image-wrapper {
+        order: -1;
+    }
+    
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+    }
+}
+
+@media (max-width: 768px) {
+    :root {
+        --header-height: 70px;
+    }
+    
+    .hero-title {
+        font-size: 2.8rem;
+    }
+    
+    .title-jp {
+        font-size: 1.6rem;
+        display: block;
+        margin-left: 0;
+        margin-top: 0.5rem;
+    }
+    
+    .reception-header {
+        background-color: var(--primary-bg);
+    }
+    
+    .mobile-toggle {
+        display: flex;
+    }
+    
+    .nav-menu {
+        position: fixed;
+        top: var(--header-height);
+        left: -100%;
+        width: 100%;
+        height: calc(100vh - var(--header-height));
+        background-color: var(--primary-bg);
+        border-top: 1px solid var(--border-color);
+        transition: var(--transition-smooth);
+        padding: 3rem 2rem;
+    }
+    
+    .nav-menu.open {
+        left: 0;
+    }
+    
+    .nav-menu ul {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 2.5rem;
+    }
+    
+    .nav-link {
+        font-size: 1.1rem;
+        display: block;
+        text-align: center;
+    }
+    
+    .highlight-btn {
+        text-align: center;
+    }
+    
+    /* Close button animation state */
+    .mobile-toggle.open span:nth-child(1) {
+        transform: rotate(45deg) translate(5px, 6px);
+    }
+    
+    .mobile-toggle.open span:nth-child(2) {
+        opacity: 0;
+    }
+    
+    .mobile-toggle.open span:nth-child(3) {
+        transform: rotate(-45deg) translate(5px, -6px);
+    }
+    
+    /* Timeline Mobile */
+    .timeline-line {
+        left: 20px;
+    }
+    
+    .timeline-item {
+        width: 100%;
+        padding-left: 50px;
+        padding-right: 0;
+    }
+    
+    .timeline-item.left, .timeline-item.right {
+        left: 0;
+        text-align: left;
+    }
+    
+    .timeline-item.left .timeline-badge, .timeline-item.right .timeline-badge {
+        left: 12px;
+    }
+    
+    .executive-cards {
+        grid-template-columns: 1fr;
+    }
+    
+    .tab-header-btn {
+        font-size: 1rem;
+        padding: 1rem 0.5rem;
+    }
+}
